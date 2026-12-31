@@ -23,9 +23,11 @@ jobs:
       - run: python3 setup_stack.py
       - run: docker compose config --quiet
       - run: docker compose up -d --build --wait --wait-timeout 150
-      - run: |
-          curl -fsS --retry 12 --retry-connrefused http://127.0.0.1:8000/health
-          curl -fsS --retry 12 --retry-connrefused http://127.0.0.1:3000/api/health
+      - name: Wait for the app and Grafana, then validate Prometheus metrics
+        run: |
+          set -o pipefail
+          curl -fsS --retry 30 --retry-all-errors --retry-delay 2 --max-time 5 --retry-max-time 90 http://127.0.0.1:8000/health
+          curl -fsS --retry 30 --retry-all-errors --retry-delay 2 --max-time 5 --retry-max-time 90 http://127.0.0.1:3000/api/health
           docker compose exec -T prometheus promtool check config /etc/prometheus/prometheus.yml
           curl -fsS http://127.0.0.1:8000/metrics | docker compose exec -T prometheus promtool check metrics
       - run: python3 check_stack.py
