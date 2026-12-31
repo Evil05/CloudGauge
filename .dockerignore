@@ -1,0 +1,6 @@
+*
+!app.py
+!model.py
+!web/
+!web/**
+!Dockerfile

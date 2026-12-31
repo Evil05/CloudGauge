@@ -1,0 +1,1365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CloudGauge · Cost & infrastructure</title>
+<style>:root {
+  color-scheme: dark;
+  --bg: #0b121e;
+  --panel: #121e2e;
+  --edge: #263547;
+  --ink: #f0f5fa;
+  --muted: #a2b2c7;
+  --green: #54e3bb;
+  --orange: #ffb268;
+  --blue: #83a9ff;
+  --rose: #ff8c92;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    14px/1.55 "Segoe UI",
+    Arial,
+    sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+[hidden] {
+  display: none !important;
+}
+header {
+  background: #0f1a29;
+  border-bottom: 1px solid var(--edge);
+}
+.wrap {
+  max-width: 1336px;
+  width: 92%;
+  margin: auto;
+}
+.bar,
+.right,
+.actions,
+nav,
+.brand,
+.between,
+.titlebar,
+.legend,
+footer,
+.source,
+.cardtop,
+.issue,
+.service,
+button {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  gap: 6%;
+  height: 74px;
+}
+.brand {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.9px;
+  gap: 9px;
+  color: var(--ink);
+}
+.brand svg {
+  color: var(--green);
+}
+.push {
+  margin-left: auto;
+}
+a,
+.link {
+  color: var(--green);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+}
+a:hover,
+.link:hover {
+  color: white;
+}
+nav {
+  height: 100%;
+  gap: 30px;
+}
+nav a {
+  font-size: 14px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 7px;
+  border-bottom: 2px solid transparent;
+  padding-top: 2px;
+}
+nav a.active {
+  color: var(--green);
+  border-color: var(--green);
+}
+#count {
+  background: #38312e;
+  color: var(--orange);
+  font-size: 11px;
+  padding: 0 6px;
+  border-radius: 5px;
+}
+.right,
+.actions {
+  gap: 12px;
+}
+.source {
+  color: #c5d6ed;
+  font-size: 12px;
+  gap: 8px;
+  border: 1px solid #354457;
+  border-radius: 20px;
+  padding: 5px 11px;
+}
+.source:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+button,
+select,
+input {
+  border: 1px solid #36475d;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #172538;
+  color: var(--ink);
+  font:
+    600 13px "Segoe UI",
+    Arial,
+    sans-serif;
+  cursor: pointer;
+  gap: 8px;
+}
+button:hover,
+select:hover {
+  border-color: var(--green);
+}
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+#help,
+#close {
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 16px;
+  padding: 0;
+  color: var(--muted);
+}
+#export,
+.primary {
+  color: #072c27;
+  background: var(--green);
+  border-color: var(--green);
+}
+#export:hover,
+.primary:hover {
+  background: #91f2d6;
+}
+select {
+  height: 39px;
+  padding: 0 11px;
+}
+.titlebar,
+.between,
+footer,
+.cardtop {
+  justify-content: space-between;
+  gap: 10px;
+}
+.titlebar {
+  margin: 29px 0 23px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+h2 {
+  font-size: 17px;
+  letter-spacing: -0.3px;
+}
+h3 {
+  font-size: 15px;
+}
+.muted,
+footer,
+.legend {
+  color: var(--muted);
+}
+.small,
+.legend,
+footer {
+  font-size: 12px;
+}
+#cards,
+.grid {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+#cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.grid {
+  grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
+}
+.panel,
+dialog {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  padding: 21px 23px;
+}
+.card {
+  padding: 17px 21px 18px;
+}
+.cardtop {
+  font-weight: 500;
+  color: #b6c5d9;
+}
+.cardtop svg {
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+}
+.value {
+  font-size: clamp(22px, 2.4vw, 34px);
+  font-weight: 600;
+  letter-spacing: -1.3px;
+  line-height: 1.44;
+  margin: 6px 0 2px;
+  overflow-wrap: anywhere;
+}
+.value span {
+  font-size: 20px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.caption {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.mint {
+  color: var(--green);
+}
+.orange {
+  color: var(--orange);
+}
+.link {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  display: inline;
+  text-align: left;
+}
+.legend {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.legend i {
+  margin-left: 8px;
+  display: inline-block;
+  background: var(--green);
+  width: 15px;
+  height: 3px;
+  border-radius: 2px;
+}
+.legend .dashed {
+  height: 0;
+  border-top: 2px dashed #849abe;
+  background: none;
+}
+.legend .dot,
+.swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+#chart {
+  height: 235px;
+  position: relative;
+  margin: 12px 0 7px;
+}
+#chart svg,
+.spark,
+.largecpu {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+svg text {
+  font-family: inherit;
+  font-size: 11.5px;
+  fill: var(--muted);
+}
+#chart .hit {
+  cursor: pointer;
+  outline: none;
+}
+#chart .hit:focus-visible {
+  stroke: var(--green);
+}
+#dayinfo {
+  border-top: 1px solid var(--edge);
+  padding-top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  flex-wrap: wrap;
+  min-height: 46px;
+  font-size: 13px;
+}
+.donut {
+  width: 150px;
+  aspect-ratio: 1;
+  position: relative;
+  margin: 15px auto 17px;
+}
+.donut svg {
+  transform: rotate(-90deg);
+  width: 100%;
+}
+.donut div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+.donut b {
+  font-size: 23px;
+  letter-spacing: -0.5px;
+}
+.service {
+  gap: 9px;
+  font-size: 13px;
+  line-height: 2.05;
+}
+.service .name {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #cfdaea;
+}
+.service .share {
+  min-width: 48px;
+  text-align: right;
+}
+.swatch {
+  flex: none;
+}
+#services {
+  max-height: 361px;
+  overflow: auto;
+}
+.section {
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  text-align: left;
+  width: 100%;
+  white-space: nowrap;
+  font-size: 13px;
+  margin-top: 10px;
+}
+th,
+td {
+  border-bottom: 1px solid var(--edge);
+  padding: 13px 16px 13px 1px;
+}
+th {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+td:last-child,
+th:last-child {
+  padding-right: 1px;
+  text-align: right;
+}
+tr:last-child td {
+  border: none;
+}
+.spark {
+  height: 32px;
+  width: 148px;
+}
+.tag {
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #163833;
+  color: var(--green);
+  white-space: nowrap;
+}
+.tag.high {
+  background: #3f2733;
+  color: var(--rose);
+}
+.tag.low,
+.tag.spike,
+.tag.budget {
+  background: #3d3229;
+  color: var(--orange);
+}
+.tag.data {
+  background: #213652;
+  color: #a1bfff;
+}
+footer {
+  padding: 10px 0 32px;
+}
+#estimate {
+  border-left: 3px solid var(--orange);
+  padding: 8px 12px;
+  background: #302a28;
+  margin-bottom: 18px;
+}
+.issue {
+  gap: 18px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.issue:last-child {
+  border: 0;
+}
+.issue > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.issue p,
+#detail p {
+  color: var(--muted);
+  margin-top: 5px;
+}
+.issue button {
+  flex-shrink: 0;
+}
+.largecpu {
+  height: 200px;
+  margin: 18px 0 8px;
+}
+dialog {
+  width: min(530px, 93vw);
+  max-height: 88vh;
+  color: var(--ink);
+  padding: 25px;
+  box-shadow: 0 24px 100px #0008;
+}
+dialog::backdrop {
+  background: #020812b8;
+}
+dialog h3 {
+  margin: 17px 0 4px;
+}
+dialog p {
+  color: #c1cfe2;
+  margin: 11px 0;
+}
+dialog .primary {
+  margin-top: 14px;
+}
+input {
+  width: 100%;
+  font-size: 16px;
+  cursor: text;
+  margin: 8px 0;
+}
+dialog td:first-child {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1040px) {
+  .bar {
+    gap: 4%;
+  }
+  nav {
+    gap: 16px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(275px, 1fr);
+  }
+  .panel {
+    padding: 17px;
+  }
+  .legend {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .cardtop {
+    font-size: 13px;
+  }
+  .cardtop svg {
+    display: none;
+  }
+  .caption {
+    font-size: 12px;
+  }
+  .trend .between {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 830px) {
+  .bar {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 14px 0 0;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    height: 48px;
+    gap: 26px;
+  }
+  .titlebar {
+    margin-top: 21px;
+    flex-wrap: wrap;
+  }
+  .grid {
+    grid-template-columns: 100%;
+  }
+  #cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid,
+  #cards {
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  #services {
+    display: flex;
+    align-items: center;
+    gap: 7%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .donut {
+    flex: none;
+  }
+  .serviceList {
+    flex: 1;
+    min-width: 180px;
+  }
+  .issue {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .issue button {
+    margin: 0;
+  }
+  .issue > div {
+    width: 100%;
+  }
+  .actions {
+    margin-top: 5px;
+  }
+  .cardtop svg {
+    display: block;
+  }
+}
+@media (max-width: 510px) {
+  .brand {
+    font-size: 19px;
+    gap: 4px;
+  }
+  .brand svg {
+    width: 32px;
+  }
+  .right {
+    gap: 6px;
+  }
+  .source {
+    font-size: 11px;
+    padding: 4px 7px;
+  }
+  .panel {
+    padding: 14px;
+  }
+  .card {
+    padding: 12px;
+  }
+  .cardtop svg {
+    display: none;
+  }
+  .value {
+    font-size: 23px;
+  }
+  .caption {
+    font-size: 12px;
+  }
+  .legend i:first-child {
+    margin: 0;
+  }
+  .titlebar {
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  #chart {
+    height: 196px;
+  }
+  #services {
+    display: block;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+  .service {
+    font-size: 13px;
+  }
+  .subtitle {
+    font-size: 13px;
+  }
+  .actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #dayinfo {
+    font-size: 12px;
+  }
+  .titlebar {
+    font-size: 13px;
+  }
+}
+@media (max-width: 650px) {
+  .section th:nth-child(2),
+  .section td:nth-child(2),
+  .section th:nth-child(3),
+  .section td:nth-child(3),
+  .section th:nth-child(5),
+  .section td:nth-child(5) {
+    display: none;
+  }
+  .section th,
+  .section td {
+    padding-right: 6px;
+    font-size: 12px;
+  }
+  .section td button {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .section .tag {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+  .largecpu {
+    height: 140px;
+  }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a href="#overview" class="brand" aria-label="CloudGauge home"><svg viewBox="0 0 42 40" width="39" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.2"><path d="M6 29A16 16 0 1 1 36 25M11 24a10 10 0 0 1 11-12M21 22l9-8"/><circle cx="21" cy="22" r="3.5"/><path d="M12 33h19"/></svg>CloudGauge</a>
+<nav><a href="#overview">Overview</a><a href="#instances">Instances</a><a href="#alerts">Alerts <span id="count"></span></a></nav>
+<div class="push right"><span id="source" class="source"></span><button id="help" aria-label="How CloudGauge works">?</button></div>
+</div></header>
+<main class="wrap">
+<div class="titlebar"><div><h1 id="title">Cloud overview</h1><div id="subtitle" class="muted"></div></div>
+<div class="actions">
+<label id="rangeLabel"><select aria-label="Cost history" id="range"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30" selected>Last 30 days</option><option value="60">Last 60 days</option></select></label>
+<button id="export"><svg width="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export CSV</button>
+</div></div>
+<p id="estimate" hidden></p>
+<section id="overview">
+<div id="cards"></div>
+<div class="grid">
+<article class="panel trend">
+<div class="between"><h2>Daily spend</h2><span class="legend"><i></i>Cost <i class="dashed"></i>7-day median <i class="dot"></i>Spike</span></div>
+<div id="chart"></div>
+<div id="dayinfo"></div>
+</article>
+<article class="panel breakdown">
+<div class="between"><h2>Cost by service</h2><span class="muted small">USD</span></div>
+<div id="services"></div>
+</article></div>
+<div class="panel section"><div class="between"><h2>EC2 instances</h2><a href="#instances">View details &nbsp;→</a></div><div id="table"></div></div>
+</section>
+<section id="instances" hidden><div class="panel section"><div class="between"><h2>CPU utilization</h2><span class="muted small">Hourly averages</span></div><div id="all"></div></div><div id="detail"></div></section>
+<section id="alerts" hidden><div class="panel section"><h2>Review queue</h2><div id="queue"></div></div></section>
+<footer><span id="foot"></span><button class="link" id="methods">Data &amp; methods ↗</button></footer>
+</main>
+<dialog id="dialog"><div class="between"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close">×</button></div><div id="dialogBody"></div></dialog>
+<noscript>Enable JavaScript in your browser to open this local dashboard.</noscript>
+<script id="payload" type="application/json">{"source":"Synthetic demo","captured":"2026-12-31T00:00:00Z","region":"ap-south-1","cpu_end":"2026-12-31T00:00:00Z","services":["AWS Lambda","Amazon EC2","Amazon RDS","Amazon S3","CloudFront"],"days":[{"day":"2026-11-01","estimated":false,"costs":{"Amazon EC2":9.28,"Amazon RDS":6.02,"Amazon S3":4.1,"AWS Lambda":2.64,"CloudFront":2.07},"total":24.11,"baseline":null,"spike":false,"changes":{}},{"day":"2026-11-02","estimated":false,"costs":{"Amazon EC2":13.2,"Amazon RDS":8.0,"Amazon S3":4.77,"AWS Lambda":3.07,"CloudFront":2.43},"total":31.47,"baseline":null,"spike":false,"changes":{}},{"day":"2026-11-03","estimated":false,"costs":{"Amazon EC2":14.59,"Amazon RDS":6.7,"Amazon S3":5.06,"AWS Lambda":3.46,"CloudFront":2.71},"total":32.52,"baseline":null,"spike":false,"changes":{}},{"day":"2026-11-04","estimated":false,"costs":{"Amazon EC2":13.08,"Amazon RDS":9.0,"Amazon S3":6.15,"AWS Lambda":3.65,"CloudFront":2.41},"total":34.29,"baseline":null,"spike":false,"changes":{}},{"day":"2026-11-05","estimated":false,"costs":{"Amazon EC2":15.15,"Amazon RDS":9.04,"Amazon S3":5.31,"AWS Lambda":3.95,"CloudFront":3.04},"total":36.49,"baseline":null,"spike":false,"changes":{}},{"day":"2026-11-06","estimated":false,"costs":{"Amazon EC2":15.57,"Amazon RDS":7.35,"Amazon S3":4.88,"AWS Lambda":3.97,"CloudFront":2.49},"total":34.26,"baseline":null,"spike":false,"changes":{}},{"day":"2026-11-07","estimated":false,"costs":{"Amazon EC2":9.51,"Amazon RDS":5.24,"Amazon S3":4.49,"AWS Lambda":2.5,"CloudFront":1.83},"total":23.57,"baseline":null,"spike":false,"changes":{}},{"day":"2026-11-08","estimated":false,"costs":{"Amazon EC2":10.75,"Amazon RDS":5.33,"Amazon S3":4.54,"AWS Lambda":2.37,"CloudFront":2.4},"total":25.39,"baseline":32.52,"spike":false,"changes":{"AWS Lambda":-0.95,"Amazon EC2":-2.161429,"Amazon RDS":-2.005714,"Amazon S3":-0.425714,"CloudFront":-0.025714}},{"day":"2026-11-09","estimated":false,"costs":{"Amazon EC2":11.97,"Amazon RDS":7.21,"Amazon S3":5.4,"AWS Lambda":3.98,"CloudFront":2.72},"total":31.28,"baseline":32.52,"spike":false,"changes":{"AWS Lambda":0.698571,"Amazon EC2":-1.151429,"Amazon RDS":-0.027143,"Amazon S3":0.371429,"CloudFront":0.247143}},{"day":"2026-11-10","estimated":false,"costs":{"Amazon EC2":14.71,"Amazon RDS":7.52,"Amazon S3":6.16,"AWS Lambda":3.29,"CloudFront":2.66},"total":34.34,"baseline":32.52,"spike":false,"changes":{"AWS Lambda":-0.121429,"Amazon EC2":1.764286,"Amazon RDS":0.395714,"Amazon S3":1.041429,"CloudFront":0.145714}},{"day":"2026-11-11","estimated":false,"costs":{"Amazon EC2":15.22,"Amazon RDS":7.98,"Amazon S3":4.69,"AWS Lambda":3.95,"CloudFront":2.38},"total":34.22,"baseline":34.26,"spike":false,"changes":{"AWS Lambda":0.562857,"Amazon EC2":2.257143,"Amazon RDS":0.738571,"Amazon S3":-0.585714,"CloudFront":-0.127143}},{"day":"2026-11-12","estimated":false,"costs":{"Amazon EC2":13.44,"Amazon RDS":7.87,"Amazon S3":5.52,"AWS Lambda":3.24,"CloudFront":3.17},"total":33.24,"baseline":34.22,"spike":false,"changes":{"AWS Lambda":-0.19,"Amazon EC2":0.171429,"Amazon RDS":0.774286,"Amazon S3":0.452857,"CloudFront":0.667143}},{"day":"2026-11-13","estimated":false,"costs":{"Amazon EC2":15.4,"Amazon RDS":8.49,"Amazon S3":5.19,"AWS Lambda":3.57,"CloudFront":2.56},"total":35.21,"baseline":33.24,"spike":false,"changes":{"AWS Lambda":0.241429,"Amazon EC2":2.375714,"Amazon RDS":1.561429,"Amazon S3":0.092857,"CloudFront":0.038571}},{"day":"2026-11-14","estimated":false,"costs":{"Amazon EC2":10.29,"Amazon RDS":35.35,"Amazon S3":4.61,"AWS Lambda":2.44,"CloudFront":2.44},"total":55.13,"baseline":33.24,"spike":true,"changes":{"AWS Lambda":-0.831429,"Amazon EC2":-2.71,"Amazon RDS":28.258571,"Amazon S3":-0.531429,"CloudFront":-0.091429}},{"day":"2026-11-15","estimated":false,"costs":{"Amazon EC2":12.11,"Amazon RDS":6.48,"Amazon S3":4.34,"AWS Lambda":2.45,"CloudFront":1.93},"total":27.31,"baseline":34.22,"spike":false,"changes":{"AWS Lambda":-0.812857,"Amazon EC2":-1.001429,"Amazon RDS":-4.912857,"Amazon S3":-0.818571,"CloudFront":-0.688571}},{"day":"2026-11-16","estimated":false,"costs":{"Amazon EC2":11.92,"Amazon RDS":7.34,"Amazon S3":6.07,"AWS Lambda":3.37,"CloudFront":3.01},"total":31.71,"baseline":34.22,"spike":false,"changes":{"AWS Lambda":0.095714,"Amazon EC2":-1.385714,"Amazon RDS":-4.217143,"Amazon S3":0.94,"CloudFront":0.458571}},{"day":"2026-11-17","estimated":false,"costs":{"Amazon EC2":15.5,"Amazon RDS":8.25,"Amazon S3":6.01,"AWS Lambda":3.89,"CloudFront":2.95},"total":36.6,"baseline":34.22,"spike":false,"changes":{"AWS Lambda":0.702857,"Amazon EC2":2.201429,"Amazon RDS":-3.325714,"Amazon S3":0.784286,"CloudFront":0.357143}},{"day":"2026-11-18","estimated":false,"costs":{"Amazon EC2":14.66,"Amazon RDS":8.95,"Amazon S3":5.02,"AWS Lambda":4.43,"CloudFront":2.56},"total":35.62,"baseline":34.22,"spike":false,"changes":{"AWS Lambda":1.157143,"Amazon EC2":1.248571,"Amazon RDS":-2.73,"Amazon S3":-0.184286,"CloudFront":-0.074286}},{"day":"2026-11-19","estimated":false,"costs":{"Amazon EC2":12.5,"Amazon RDS":7.81,"Amazon S3":6.33,"AWS Lambda":4.43,"CloudFront":3.33},"total":34.4,"baseline":35.21,"spike":false,"changes":{"AWS Lambda":1.088571,"Amazon EC2":-0.831429,"Amazon RDS":-4.008571,"Amazon S3":1.078571,"CloudFront":0.67}},{"day":"2026-11-20","estimated":false,"costs":{"Amazon EC2":12.56,"Amazon RDS":8.26,"Amazon S3":6.23,"AWS Lambda":3.32,"CloudFront":2.78},"total":33.15,"baseline":35.21,"spike":false,"changes":{"AWS Lambda":-0.191429,"Amazon EC2":-0.637143,"Amazon RDS":-3.55,"Amazon S3":0.862857,"CloudFront":0.097143}},{"day":"2026-11-21","estimated":false,"costs":{"Amazon EC2":11.19,"Amazon RDS":6.06,"Amazon S3":4.08,"AWS Lambda":2.89,"CloudFront":1.92},"total":26.14,"baseline":34.4,"spike":false,"changes":{"AWS Lambda":-0.585714,"Amazon EC2":-1.601429,"Amazon RDS":-5.717143,"Amazon S3":-1.435714,"CloudFront":-0.794286}},{"day":"2026-11-22","estimated":false,"costs":{"Amazon EC2":12.46,"Amazon RDS":6.53,"Amazon S3":3.9,"AWS Lambda":2.93,"CloudFront":2.1},"total":27.92,"baseline":33.15,"spike":false,"changes":{"AWS Lambda":-0.61,"Amazon EC2":-0.46,"Amazon RDS":-1.062857,"Amazon S3":-1.54,"CloudFront":-0.54}},{"day":"2026-11-23","estimated":false,"costs":{"Amazon EC2":15.19,"Amazon RDS":7.43,"Amazon S3":5.55,"AWS Lambda":3.31,"CloudFront":3.0},"total":34.48,"baseline":33.15,"spike":false,"changes":{"AWS Lambda":-0.298571,"Amazon EC2":2.22,"Amazon RDS":-0.17,"Amazon S3":0.172857,"CloudFront":0.335714}},{"day":"2026-11-24","estimated":false,"costs":{"Amazon EC2":14.54,"Amazon RDS":9.62,"Amazon S3":20.09,"AWS Lambda":3.91,"CloudFront":3.04},"total":51.2,"baseline":34.4,"spike":false,"changes":{"AWS Lambda":0.31,"Amazon EC2":1.102857,"Amazon RDS":2.007143,"Amazon S3":14.787143,"CloudFront":0.377143}},{"day":"2026-11-25","estimated":false,"costs":{"Amazon EC2":13.74,"Amazon RDS":8.86,"Amazon S3":5.63,"AWS Lambda":3.84,"CloudFront":2.84},"total":34.91,"baseline":34.4,"spike":false,"changes":{"AWS Lambda":0.237143,"Amazon EC2":0.44,"Amazon RDS":1.051429,"Amazon S3":-1.684286,"CloudFront":0.164286}},{"day":"2026-11-26","estimated":false,"costs":{"Amazon EC2":12.21,"Amazon RDS":7.92,"Amazon S3":6.03,"AWS Lambda":3.42,"CloudFront":2.81},"total":32.39,"baseline":34.4,"spike":false,"changes":{"AWS Lambda":-0.098571,"Amazon EC2":-0.958571,"Amazon RDS":0.124286,"Amazon S3":-1.371429,"CloudFront":0.094286}},{"day":"2026-11-27","estimated":false,"costs":{"Amazon EC2":16.32,"Amazon RDS":8.81,"Amazon S3":6.45,"AWS Lambda":3.71,"CloudFront":2.45},"total":37.74,"baseline":33.15,"spike":false,"changes":{"AWS Lambda":0.335714,"Amazon EC2":3.192857,"Amazon RDS":0.998571,"Amazon S3":-0.908571,"CloudFront":-0.191429}},{"day":"2026-11-28","estimated":false,"costs":{"Amazon EC2":11.04,"Amazon RDS":7.35,"Amazon S3":4.48,"AWS Lambda":2.86,"CloudFront":2.53},"total":28.26,"baseline":34.48,"spike":false,"changes":{"AWS Lambda":-0.57,"Amazon EC2":-2.624286,"Amazon RDS":-0.54,"Amazon S3":-2.91,"CloudFront":-0.064286}},{"day":"2026-11-29","estimated":false,"costs":{"Amazon EC2":10.8,"Amazon RDS":7.78,"Amazon S3":4.87,"AWS Lambda":2.7,"CloudFront":2.37},"total":28.52,"baseline":34.48,"spike":false,"changes":{"AWS Lambda":-0.725714,"Amazon EC2":-2.842857,"Amazon RDS":-0.294286,"Amazon S3":-2.577143,"CloudFront":-0.311429}},{"day":"2026-11-30","estimated":false,"costs":{"Amazon EC2":15.7,"Amazon RDS":9.24,"Amazon S3":6.35,"AWS Lambda":3.84,"CloudFront":3.24},"total":38.37,"baseline":34.48,"spike":false,"changes":{"AWS Lambda":0.447143,"Amazon EC2":2.294286,"Amazon RDS":0.987143,"Amazon S3":-1.235714,"CloudFront":0.52}},{"day":"2026-12-01","estimated":false,"costs":{"Amazon EC2":15.5,"Amazon RDS":9.87,"Amazon S3":6.53,"AWS Lambda":4.14,"CloudFront":3.03},"total":39.07,"baseline":34.91,"spike":false,"changes":{"AWS Lambda":0.671429,"Amazon EC2":2.021429,"Amazon RDS":1.358571,"Amazon S3":-1.17,"CloudFront":0.275714}},{"day":"2026-12-02","estimated":false,"costs":{"Amazon EC2":13.65,"Amazon RDS":7.79,"Amazon S3":6.0,"AWS Lambda":4.01,"CloudFront":2.88},"total":34.33,"baseline":34.91,"spike":false,"changes":{"AWS Lambda":0.508571,"Amazon EC2":0.034286,"Amazon RDS":-0.757143,"Amazon S3":0.237143,"CloudFront":0.127143}},{"day":"2026-12-03","estimated":false,"costs":{"Amazon EC2":15.1,"Amazon RDS":10.18,"Amazon S3":6.79,"AWS Lambda":4.57,"CloudFront":2.65},"total":39.29,"baseline":34.33,"spike":false,"changes":{"AWS Lambda":1.044286,"Amazon EC2":1.497143,"Amazon RDS":1.785714,"Amazon S3":0.974286,"CloudFront":-0.108571}},{"day":"2026-12-04","estimated":false,"costs":{"Amazon EC2":13.69,"Amazon RDS":10.22,"Amazon S3":6.75,"AWS Lambda":3.65,"CloudFront":3.32},"total":37.63,"baseline":37.74,"spike":false,"changes":{"AWS Lambda":-0.04,"Amazon EC2":-0.325714,"Amazon RDS":1.502857,"Amazon S3":0.825714,"CloudFront":0.584286}},{"day":"2026-12-05","estimated":false,"costs":{"Amazon EC2":9.74,"Amazon RDS":6.69,"Amazon S3":4.84,"AWS Lambda":2.98,"CloudFront":2.6},"total":26.85,"baseline":37.63,"spike":false,"changes":{"AWS Lambda":-0.701429,"Amazon EC2":-3.9,"Amazon RDS":-2.228571,"Amazon S3":-1.127143,"CloudFront":-0.26}},{"day":"2026-12-06","estimated":false,"costs":{"Amazon EC2":10.5,"Amazon RDS":6.15,"Amazon S3":4.55,"AWS Lambda":2.86,"CloudFront":2.52},"total":26.58,"baseline":37.63,"spike":false,"changes":{"AWS Lambda":-0.838571,"Amazon EC2":-2.954286,"Amazon RDS":-2.674286,"Amazon S3":-1.468571,"CloudFront":-0.35}},{"day":"2026-12-07","estimated":false,"costs":{"Amazon EC2":55.34,"Amazon RDS":8.0,"Amazon S3":5.46,"AWS Lambda":3.49,"CloudFront":3.55},"total":75.84,"baseline":37.63,"spike":true,"changes":{"AWS Lambda":-0.231429,"Amazon EC2":41.928571,"Amazon RDS":-0.591429,"Amazon S3":-0.512857,"CloudFront":0.658571}},{"day":"2026-12-08","estimated":false,"costs":{"Amazon EC2":14.07,"Amazon RDS":8.23,"Amazon S3":5.73,"AWS Lambda":4.02,"CloudFront":2.73},"total":34.78,"baseline":37.63,"spike":false,"changes":{"AWS Lambda":0.348571,"Amazon EC2":-5.004286,"Amazon RDS":-0.184286,"Amazon S3":-0.115714,"CloudFront":-0.205714}},{"day":"2026-12-09","estimated":false,"costs":{"Amazon EC2":16.56,"Amazon RDS":9.31,"Amazon S3":5.86,"AWS Lambda":4.78,"CloudFront":3.15},"total":39.66,"baseline":34.78,"spike":false,"changes":{"AWS Lambda":1.125714,"Amazon EC2":-2.31,"Amazon RDS":1.13,"Amazon S3":0.128571,"CloudFront":0.257143}},{"day":"2026-12-10","estimated":false,"costs":{"Amazon EC2":16.61,"Amazon RDS":8.77,"Amazon S3":6.03,"AWS Lambda":4.74,"CloudFront":2.75},"total":38.9,"baseline":37.63,"spike":false,"changes":{"AWS Lambda":0.975714,"Amazon EC2":-2.675714,"Amazon RDS":0.372857,"Amazon S3":0.318571,"CloudFront":-0.181429}},{"day":"2026-12-11","estimated":false,"costs":{"Amazon EC2":18.05,"Amazon RDS":8.68,"Amazon S3":5.21,"AWS Lambda":4.01,"CloudFront":3.48},"total":39.43,"baseline":37.63,"spike":false,"changes":{"AWS Lambda":0.221429,"Amazon EC2":-1.451429,"Amazon RDS":0.484286,"Amazon S3":-0.392857,"CloudFront":0.534286}},{"day":"2026-12-12","estimated":false,"costs":{"Amazon EC2":12.33,"Amazon RDS":7.05,"Amazon S3":4.0,"AWS Lambda":3.21,"CloudFront":2.78},"total":29.37,"baseline":38.9,"spike":false,"changes":{"AWS Lambda":-0.63,"Amazon EC2":-7.794286,"Amazon RDS":-0.925714,"Amazon S3":-1.382857,"CloudFront":-0.188571}},{"day":"2026-12-13","estimated":false,"costs":{"Amazon EC2":13.27,"Amazon RDS":8.0,"Amazon S3":4.05,"AWS Lambda":2.83,"CloudFront":2.23},"total":30.38,"baseline":38.9,"spike":false,"changes":{"AWS Lambda":-1.042857,"Amazon EC2":-7.224286,"Amazon RDS":-0.027143,"Amazon S3":-1.212857,"CloudFront":-0.764286}},{"day":"2026-12-14","estimated":false,"costs":{"Amazon EC2":17.17,"Amazon RDS":9.69,"Amazon S3":5.9,"AWS Lambda":3.59,"CloudFront":2.95},"total":39.3,"baseline":38.9,"spike":false,"changes":{"AWS Lambda":-0.278571,"Amazon EC2":-3.72,"Amazon RDS":1.398571,"Amazon S3":0.708571,"CloudFront":-0.002857}},{"day":"2026-12-15","estimated":false,"costs":{"Amazon EC2":16.63,"Amazon RDS":9.87,"Amazon S3":7.25,"AWS Lambda":4.36,"CloudFront":3.38},"total":41.49,"baseline":38.9,"spike":false,"changes":{"AWS Lambda":0.477143,"Amazon EC2":1.192857,"Amazon RDS":1.337143,"Amazon S3":1.995714,"CloudFront":0.512857}},{"day":"2026-12-16","estimated":false,"costs":{"Amazon EC2":13.2,"Amazon RDS":8.94,"Amazon S3":5.53,"AWS Lambda":3.93,"CloudFront":3.48},"total":35.08,"baseline":39.3,"spike":false,"changes":{"AWS Lambda":-0.001429,"Amazon EC2":-2.602857,"Amazon RDS":0.172857,"Amazon S3":0.058571,"CloudFront":0.52}},{"day":"2026-12-17","estimated":false,"costs":{"Amazon EC2":16.14,"Amazon RDS":45.37,"Amazon S3":7.24,"AWS Lambda":4.09,"CloudFront":3.1},"total":75.94,"baseline":38.9,"spike":true,"changes":{"AWS Lambda":0.28,"Amazon EC2":0.817143,"Amazon RDS":36.655714,"Amazon S3":1.815714,"CloudFront":0.092857}},{"day":"2026-12-18","estimated":false,"costs":{"Amazon EC2":13.42,"Amazon RDS":9.85,"Amazon S3":6.71,"AWS Lambda":4.97,"CloudFront":3.01},"total":37.96,"baseline":39.3,"spike":false,"changes":{"AWS Lambda":1.252857,"Amazon EC2":-1.835714,"Amazon RDS":-4.092857,"Amazon S3":1.112857,"CloudFront":-0.047143}},{"day":"2026-12-19","estimated":false,"costs":{"Amazon EC2":11.2,"Amazon RDS":8.57,"Amazon S3":4.13,"AWS Lambda":2.99,"CloudFront":2.55},"total":29.44,"baseline":37.96,"spike":false,"changes":{"AWS Lambda":-0.864286,"Amazon EC2":-3.394286,"Amazon RDS":-5.54,"Amazon S3":-1.681429,"CloudFront":-0.44}},{"day":"2026-12-20","estimated":false,"costs":{"Amazon EC2":14.19,"Amazon RDS":6.73,"Amazon S3":4.78,"AWS Lambda":3.58,"CloudFront":2.15},"total":31.43,"baseline":37.96,"spike":false,"changes":{"AWS Lambda":-0.242857,"Amazon EC2":-0.242857,"Amazon RDS":-7.597143,"Amazon S3":-1.05,"CloudFront":-0.807143}},{"day":"2026-12-21","estimated":false,"costs":{"Amazon EC2":13.65,"Amazon RDS":8.95,"Amazon S3":7.03,"AWS Lambda":4.33,"CloudFront":3.64},"total":37.6,"baseline":37.96,"spike":false,"changes":{"AWS Lambda":0.4,"Amazon EC2":-0.914286,"Amazon RDS":-5.195714,"Amazon S3":1.095714,"CloudFront":0.694286}},{"day":"2026-12-22","estimated":false,"costs":{"Amazon EC2":14.93,"Amazon RDS":10.59,"Amazon S3":6.74,"AWS Lambda":5.05,"CloudFront":3.53},"total":40.84,"baseline":37.6,"spike":false,"changes":{"AWS Lambda":1.014286,"Amazon EC2":0.868571,"Amazon RDS":-3.45,"Amazon S3":0.644286,"CloudFront":0.485714}},{"day":"2026-12-23","estimated":false,"costs":{"Amazon EC2":16.93,"Amazon RDS":8.9,"Amazon S3":6.38,"AWS Lambda":3.75,"CloudFront":2.83},"total":38.79,"baseline":37.6,"spike":false,"changes":{"AWS Lambda":-0.384286,"Amazon EC2":3.111429,"Amazon RDS":-5.242857,"Amazon S3":0.357143,"CloudFront":-0.235714}},{"day":"2026-12-24","estimated":false,"costs":{"Amazon EC2":17.14,"Amazon RDS":11.38,"Amazon S3":6.66,"AWS Lambda":4.05,"CloudFront":3.54},"total":42.77,"baseline":37.96,"spike":false,"changes":{"AWS Lambda":-0.058571,"Amazon EC2":2.788571,"Amazon RDS":-2.757143,"Amazon S3":0.515714,"CloudFront":0.567143}},{"day":"2026-12-25","estimated":false,"costs":{"Amazon EC2":18.14,"Amazon RDS":11.46,"Amazon S3":7.52,"AWS Lambda":3.81,"CloudFront":3.15},"total":44.08,"baseline":37.96,"spike":false,"changes":{"AWS Lambda":-0.292857,"Amazon EC2":3.645714,"Amazon RDS":2.178571,"Amazon S3":1.458571,"CloudFront":0.114286}},{"day":"2026-12-26","estimated":false,"costs":{"Amazon EC2":11.43,"Amazon RDS":8.67,"Amazon S3":4.2,"AWS Lambda":3.02,"CloudFront":2.52},"total":29.84,"baseline":38.79,"spike":false,"changes":{"AWS Lambda":-0.917143,"Amazon EC2":-3.738571,"Amazon RDS":-0.841429,"Amazon S3":-1.977143,"CloudFront":-0.535714}},{"day":"2026-12-27","estimated":false,"costs":{"Amazon EC2":11.86,"Amazon RDS":8.55,"Amazon S3":50.4,"AWS Lambda":3.39,"CloudFront":2.85},"total":77.05,"baseline":38.79,"spike":true,"changes":{"AWS Lambda":-0.551429,"Amazon EC2":-3.341429,"Amazon RDS":-0.975714,"Amazon S3":44.212857,"CloudFront":-0.201429}},{"day":"2026-12-28","estimated":false,"costs":{"Amazon EC2":15.95,"Amazon RDS":9.6,"Amazon S3":7.34,"AWS Lambda":5.05,"CloudFront":3.34},"total":41.28,"baseline":40.84,"spike":false,"changes":{"AWS Lambda":1.135714,"Amazon EC2":1.081429,"Amazon RDS":-0.185714,"Amazon S3":-5.364286,"CloudFront":0.188571}},{"day":"2026-12-29","estimated":false,"costs":{"Amazon EC2":17.96,"Amazon RDS":10.33,"Amazon S3":6.32,"AWS Lambda":4.23,"CloudFront":3.0},"total":41.84,"baseline":41.28,"spike":false,"changes":{"AWS Lambda":0.212857,"Amazon EC2":2.762857,"Amazon RDS":0.451429,"Amazon S3":-6.428571,"CloudFront":-0.108571}},{"day":"2026-12-30","estimated":false,"costs":{"Amazon EC2":17.96,"Amazon RDS":11.37,"Amazon S3":7.33,"AWS Lambda":4.64,"CloudFront":3.14},"total":44.44,"baseline":41.84,"spike":false,"changes":{"AWS Lambda":0.74,"Amazon EC2":2.33,"Amazon RDS":1.528571,"Amazon S3":-5.358571,"CloudFront":0.107143}}],"forecast":1377.0,"budget":1200,"machines":[{"name":"api-prod-01","values":[50.9,35.9,53.6,47.6,57.8,66.1,68.3,61.1,67.2,53.7,51.0,36.8,33.4,35.6,37.5,33.7,22.3,31.9,13.2,23.0,19.7,20.6,28.6,40.9,33.5,48.9,54.4,54.2,59.4,54.9,56.9,51.0,58.4,50.9,55.6,50.2,43.9,28.7,35.4,28.2,25.2,20.7,24.7,14.5,33.0,21.1,36.0,27.5,41.7,48.6,52.8,57.9,53.7,59.6,68.7,57.7,63.5,45.8,47.0,36.9,32.7,43.5,31.5,27.3,28.2,23.9,25.7,29.3,27.7,32.1,25.6,40.3,39.1,54.9,57.8,49.6,54.0,51.9,55.3,50.8,61.4,60.8,55.0,45.5,48.2,33.6,27.2,17.1,31.9,29.3,31.6,24.4,14.6,36.9,35.1,44.5,31.1,55.8,42.2,49.5,49.1,49.3,55.1,59.3,56.5,62.6,44.6,46.4,35.7,42.0,23.2,32.9,32.8,23.6,30.4,27.2,30.3,38.0,40.7,31.5,47.0,38.0,50.1,54.7,53.9,63.4,70.3,52.1,51.1,48.2,40.6,55.3,46.8,29.3,24.8,26.2,31.8,20.8,21.1,29.7,15.7,20.5,35.3,39.9,39.6,40.4,44.3,61.8,64.2,66.9,58.2,55.9,47.2,45.1,45.6,51.9,36.5,39.8,25.5,33.9,17.7,23.6,23.5,14.8,31.4,17.6,30.1,34.2],"average":40.928,"observed":168,"status":"Normal"},{"name":"batch-worker-02","values":[54.7,68.6,65.8,64.8,70.9,78.7,81.6,70.0,78.9,68.8,58.5,69.8,48.4,50.0,45.8,39.9,37.5,36.6,38.2,36.5,38.5,43.4,56.5,46.8,52.2,57.5,70.9,71.7,69.7,65.5,76.1,64.8,68.9,69.1,61.5,52.6,49.3,50.5,48.1,38.1,36.4,37.1,48.0,44.4,37.1,52.8,42.2,58.4,55.9,63.7,69.3,70.7,75.7,78.2,75.5,79.1,77.4,76.4,62.9,67.9,48.8,53.8,52.4,43.0,41.5,38.0,34.4,33.5,43.5,43.5,46.9,53.7,57.2,55.7,65.5,72.2,65.7,64.4,77.3,68.0,71.8,74.5,70.5,69.9,54.4,52.8,48.2,43.9,48.3,48.7,39.2,37.8,43.9,45.3,51.2,59.8,58.4,56.4,67.5,67.8,67.4,80.2,77.0,75.3,71.8,64.0,62.2,64.3,50.4,49.8,56.3,48.2,36.5,33.2,40.3,33.6,50.8,50.2,43.4,51.2,54.0,54.7,70.0,65.7,65.7,76.4,67.1,72.6,76.1,62.5,73.3,66.4,63.5,47.8,42.8,44.8,40.7,48.0,49.0,35.1,45.5,39.7,48.1,45.0,62.6,64.1,61.9,74.0,71.6,76.1,79.7,64.0,66.4,69.4,70.7,69.5,54.5,44.1,57.7,38.9,47.0,42.0,40.3,36.6,94.2,95.3,89.5,90.4],"average":57.829,"observed":168,"status":"High CPU"},{"name":"reports-01","values":[18.6,31.8,26.4,29.8,32.6,42.1,39.9,36.4,31.8,36.8,26.4,33.8,25.5,23.6,15.3,9.4,16.4,16.1,3.5,4.8,13.3,21.3,14.9,22.9,27.9,22.1,34.1,40.8,29.6,39.9,39.0,39.8,41.4,36.9,25.9,35.1,20.7,16.7,10.8,10.3,10.5,19.1,12.1,14.6,6.7,11.9,20.3,18.5,26.2,25.7,25.7,31.8,36.0,43.8,42.6,39.8,36.3,34.2,32.3,28.8,19.0,27.6,15.4,10.1,16.6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,40.6,31.6,30.0,33.3,29.1,28.4,25.2,11.5,5.4,9.9,12.1,18.3,8.1,14.1,19.5,20.7,21.0,29.8,25.4,34.9,37.0,44.7,33.2,32.0,41.0,41.8,29.0,29.7,30.7,22.7,14.4,21.5,7.1,7.4,15.1,13.9,20.2,7.6,13.7,16.3,23.0,27.0,32.6,35.8,37.4,44.6,44.4,31.3,35.4,36.3,26.5,29.5,22.4,15.9,18.6,16.1,5.6,5.6,5.7,9.6,13.6,19.1,15.3,19.9],"average":24.412,"observed":129,"status":"Data gap"},{"name":"staging-web-01","values":[4.8,3.8,5.6,5.0,5.0,5.9,5.2,4.9,6.1,6.0,4.7,4.1,4.7,4.0,3.1,2.4,2.8,1.9,2.3,1.8,2.0,3.7,2.2,2.9,4.4,4.3,4.5,5.3,4.8,5.3,5.0,5.6,6.2,5.5,5.5,4.2,3.1,3.7,2.6,2.8,1.5,1.9,2.8,1.5,3.2,2.1,3.9,3.2,4.1,3.6,5.9,5.9,4.9,5.8,6.4,6.3,4.8,6.0,5.3,5.1,3.8,3.7,2.2,2.8,2.6,2.7,1.3,2.1,2.5,2.5,2.8,3.2,4.3,5.0,4.7,5.3,6.5,5.7,6.3,6.0,6.0,5.1,4.0,4.5,3.6,4.3,3.0,2.7,1.9,1.5,2.8,3.1,3.2,1.9,2.8,4.2,3.3,4.6,4.6,5.7,4.8,6.3,5.8,5.2,5.0,5.7,5.7,5.2,3.3,3.8,3.4,3.6,3.4,1.4,2.0,3.2,1.6,3.2,2.5,3.7,3.8,3.9,5.4,4.3,6.3,5.1,6.2,6.4,5.4,5.9,4.5,4.2,3.3,2.8,2.4,3.0,1.8,2.3,1.7,2.1,2.4,3.4,2.9,2.9,3.4,5.4,4.8,4.6,4.7,6.1,4.8,6.2,5.7,5.5,4.3,4.2,4.2,4.2,4.0,2.2,3.4,2.5,1.3,2.0,2.8,1.8,3.0,2.9],"average":3.964,"observed":168,"status":"Low CPU"}]}</script>
+<script>"use strict";
+const $ = (id) => document.getElementById(id);
+const data = JSON.parse($("payload").textContent);
+const { days, machines, services } = data;
+const colors = [
+  "#54e3bb",
+  "#83a9ff",
+  "#c19bff",
+  "#ffb268",
+  "#6bd7ef",
+  "#f19cac",
+  "#bfda6e",
+];
+const esc = (x) =>
+  String(x)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const money = (n) =>
+  n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+const signed = (n) => (n > 0 ? "+" : "") + money(n);
+const date = (d) =>
+  new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
+const pct = (x) => (x === null ? "—" : x.toFixed(1) + "%");
+const sum = (a) => a.reduce((x, y) => x + y, 0);
+const view = () =>
+  ["instances", "alerts"].includes(location.hash.slice(1))
+    ? location.hash.slice(1)
+    : "overview";
+let budget = data.budget,
+  range = 30,
+  selected = 0,
+  activeMachine = 0;
+const watch = machines.filter((m) => m.status !== "Normal");
+const hints = {
+  "High CPU":
+    "Inspect request volume, latency and queued work over the last three hours. Check deployment changes before scaling.",
+  "Low CPU":
+    "Check memory use, network traffic, scheduled work and owner requirements before considering a smaller instance.",
+  Normal:
+    "No configured CPU rule fired. Check memory, disk and response time separately.",
+  "Data gap":
+    "Verify the region, instance ID and running hours. Missing samples are excluded from the mean.",
+};
+const icons = [
+  "M12 2v20M17 6H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H6",
+  "M3 18l7-8 4 4 7-9m-7 0h7v7",
+  "M3 17l5-6 4 3 5-10 4 13M3 21h18",
+  "M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3",
+];
+function card(i, title, value, caption) {
+  return (
+    '<article class="panel card"><div class="cardtop">' +
+    title +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+    icons[i] +
+    '"/></svg></div><div class="value">' +
+    value +
+    '</div><div class="caption">' +
+    caption +
+    "</div></article>"
+  );
+}
+function show(title, html) {
+  $("dialogTitle").textContent = title;
+  $("dialogBody").innerHTML = html;
+  if (!$("dialog").open) $("dialog").showModal();
+}
+function setBudget() {
+  show(
+    "Set a 30-day budget",
+    '<p>Compare your spending pace with a USD target. This change lasts until you reload the page. It has no effect on AWS.</p><form id="budgetForm"><label>Target in USD<input id="amount" type="number" min="0.01" max="1000000000000" step="0.01" required value="' +
+      budget +
+      '"></label><button class="primary">Apply budget</button></form>',
+  );
+  $("budgetForm").onsubmit = (e) => {
+    e.preventDefault();
+    budget = $("amount").valueAsNumber;
+    $("dialog").close();
+    render();
+  };
+}
+function methods() {
+  show(
+    "Data & methods",
+    "<p>" +
+      esc(data.source) +
+      " · Captured " +
+      esc(data.captured) +
+      "</p><h3>Cost history</h3><p>Daily unblended USD across the billing scope. Selecting a range changes the chart, spend total, service mix, cost alerts and cost export. Recent AWS figures may be estimates.</p><h3>Forecast & budget</h3><p>The mean of the latest seven days × 30 gives the next 30-day projection. Short-lived spikes can inflate it. The local budget only changes the warning.</p><h3>Spending spikes</h3><p>Positive daily spend must reach both 1.5 × the previous seven-day median and at least $5 above that median. The first seven days have no baseline. Compare service changes against their own previous seven-day means.</p><h3>EC2 monitoring</h3><p>Seven days ending at " +
+      esc(data.cpu_end) +
+      " (exclusive) in " +
+      esc(data.region) +
+      ". Fewer than 152 of 168 hourly averages means a data gap. Otherwise, three latest hours ≥ 80% take priority over a weekly mean below 10%. No automatic infrastructure changes.</p>",
+  );
+}
+function inspect(index) {
+  let d = days[index],
+    rows = Object.keys(d.baseline === null ? d.costs : d.changes).map((s) => [
+      s,
+      d.costs[s] || 0,
+      d.changes[s],
+    ]);
+  rows.sort((a, b) => (d.baseline === null ? b[1] - a[1] : b[2] - a[2]));
+  show(
+    date(d.day) + " · " + money(d.total),
+    "<p>" +
+      (d.estimated ? "Estimated cost. " : "") +
+      (d.baseline === null
+        ? "The first week builds the baseline."
+        : (d.spike ? "Spike detected. " : "") +
+          "Previous 7-day median " +
+          money(d.baseline) +
+          ". Difference " +
+          signed(d.total - d.baseline) +
+          ".") +
+      "</p><table><thead><tr><th>Service</th><th>Spend</th><th>vs. 7-day mean</th></tr></thead><tbody>" +
+      rows
+        .map(
+          ([s, c, v]) =>
+            "<tr><td>" +
+            esc(s) +
+            "</td><td>" +
+            money(c) +
+            '</td><td class="' +
+            (v > 0 ? "orange" : "") +
+            '">' +
+            (v === undefined ? "—" : signed(v)) +
+            "</td></tr>",
+        )
+        .join("") +
+      "</tbody></table><p>Check the leading service in Cost Explorer by usage type and region. Check usage records to confirm the cause.</p>",
+  );
+}
+function selectDay(i) {
+  selected = i;
+  let d = days[i];
+  $("dayinfo").innerHTML =
+    "<span><b>" +
+    date(d.day) +
+    "</b> &nbsp; " +
+    money(d.total) +
+    ' &nbsp; <span class="' +
+    (d.spike ? "orange" : "muted") +
+    '">' +
+    (d.spike ? "Spike · " : "") +
+    (d.baseline === null
+      ? "Building baseline"
+      : signed(d.total - d.baseline) + " vs median") +
+    '</span></span><button class="link" id="inspect">Inspect day →</button>';
+  $("inspect").onclick = () => inspect(i);
+  let point = $("p" + i);
+  if (point) {
+    let cx = point.getAttribute("cx");
+    $("marker").setAttribute("cx", cx);
+    $("marker").setAttribute("cy", point.getAttribute("cy"));
+    $("marker").setAttribute("stroke", d.spike ? colors[3] : colors[0]);
+    $("guide").setAttribute("x1", cx);
+    $("guide").setAttribute("x2", cx);
+  }
+}
+function drawChart() {
+  if (view() !== "overview" || $("chart").clientWidth < 100) return;
+  const el = $("chart"),
+    w = el.clientWidth,
+    h = el.clientHeight,
+    items = days.slice(-range);
+  let values = items.flatMap((d) => [d.total, d.baseline || 0]),
+    hi = Math.max(...values, 1),
+    lo = Math.min(...values, 0);
+  let step = Math.pow(10, Math.floor(Math.log10((hi - lo) / 4)));
+  step *= [1, 2, 2.5, 5, 10].find((k) => k * step >= (hi - lo) / 4);
+  hi = Math.ceil(hi / step) * step;
+  lo = Math.floor(lo / step) * step;
+  const left = 52,
+    right = w - 23,
+    bottom = h - 29,
+    dx = (right - left) / (range - 1);
+  const x = (i) => left + i * dx,
+    y = (v) => bottom - ((v - lo) / (hi - lo)) * (bottom - 14);
+  let html =
+    '<svg role="group" aria-label="Daily cost and prior median" viewBox="0 0 ' +
+    w +
+    " " +
+    h +
+    '"><defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#54e3bb" stop-opacity=".25"/><stop offset="100%" stop-color="#54e3bb" stop-opacity=".005"/></linearGradient></defs>';
+  const tick = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    notation: "compact",
+    maximumFractionDigits: 2,
+    minimumFractionDigits: 0,
+  });
+  for (let a = 0; a <= Math.round((hi - lo) / step); a++) {
+    const t = lo + a * step;
+    html +=
+      '<path stroke="#29394e" d="M' +
+      left +
+      " " +
+      y(t) +
+      "H" +
+      right +
+      '"/><text x="' +
+      (left - 9) +
+      '" y="' +
+      (y(t) + 4) +
+      '" text-anchor="end">' +
+      tick.format(t) +
+      "</text>";
+  }
+  const ticks = w < 440 ? 3 : w < 590 ? 4 : 6;
+  for (let a = 0; a <= ticks; a++) {
+    let i = Math.round((a * (range - 1)) / ticks);
+    html +=
+      '<text text-anchor="middle" x="' +
+      x(i) +
+      '" y="' +
+      (h - 5) +
+      '">' +
+      date(items[i].day) +
+      "</text>";
+  }
+  let line = items.map((d, i) => x(i) + "," + y(d.total)).join(" ");
+  let base = items
+    .map((d, i) => (d.baseline === null ? "" : x(i) + "," + y(d.baseline)))
+    .join(" ");
+  html +=
+    '<polygon fill="url(#wash)" points="' +
+    left +
+    "," +
+    y(0) +
+    " " +
+    line +
+    " " +
+    right +
+    "," +
+    y(0) +
+    '"/><polyline points="' +
+    base +
+    '" fill="none" stroke="#849abe" stroke-width="1.6" stroke-dasharray="5 5"/><polyline points="' +
+    line +
+    '" fill="none" stroke="' +
+    colors[0] +
+    '" stroke-width="2.5" stroke-linejoin="round"/><line id="guide" y1="10" y2="' +
+    bottom +
+    '" stroke="#99b4cb" stroke-dasharray="3 5"/>';
+  let hits = "";
+  items.forEach((d, i) => {
+    let idx = days.length - range + i;
+    html +=
+      '<circle id="p' +
+      idx +
+      '" cx="' +
+      x(i) +
+      '" cy="' +
+      y(d.total) +
+      '" r="' +
+      (d.spike ? 5 : 0) +
+      '" fill="' +
+      colors[3] +
+      '" stroke="#121e2e" stroke-width="1.5"/>';
+    hits +=
+      '<rect class="hit" data-i="' +
+      idx +
+      '" role="button" tabindex="0" aria-label="' +
+      date(d.day) +
+      " " +
+      money(d.total) +
+      (d.spike ? " spike" : "") +
+      '" x="' +
+      (x(i) - Math.min(dx / 2, i === 0 ? 12 : dx / 2)) +
+      '" y="0" width="' +
+      (dx - (i === 0 || i === range - 1 ? Math.max(0, dx / 2 - 12) : 0)) +
+      '" height="' +
+      bottom +
+      '" fill="transparent"/>';
+  });
+  el.innerHTML =
+    html +
+    '<circle id="marker" r="6" stroke-width="3" fill="#121e2e"/>' +
+    hits +
+    "</svg>";
+  for (let rect of el.querySelectorAll(".hit")) {
+    let i = +rect.dataset.i;
+    rect.onmouseenter = rect.onfocus = () => selectDay(i);
+    rect.onclick = () => {
+      selectDay(i);
+      inspect(i);
+    };
+    rect.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        inspect(i);
+      }
+    };
+  }
+  selectDay(selected);
+}
+function mix(items, total) {
+  let sorted = services
+    .map((s) => [s, sum(items.map((d) => d.costs[s] || 0))])
+    .sort((a, b) => b[1] - a[1]);
+  let gross = sum(sorted.map((v) => Math.max(v[1], 0))),
+    offset = 0,
+    arcs = "",
+    rows = "";
+  sorted.forEach(([s, v], i) => {
+    let share = gross ? (100 * Math.max(0, v)) / gross : 0,
+      c = colors[i % colors.length];
+    if (share)
+      arcs +=
+        '<circle cx="60" cy="60" r="52" pathLength="100" fill="none" stroke="' +
+        c +
+        '" stroke-width="13" stroke-dasharray="' +
+        Math.max(0.01, share - 0.6) +
+        ' 100" stroke-dashoffset="-' +
+        offset +
+        '"/>';
+    offset += share;
+    rows +=
+      '<div class="service"><span class="swatch" style="background:' +
+      c +
+      '"></span><span title="' +
+      esc(s) +
+      '" class="name">' +
+      esc(s) +
+      '</span><b class="push">' +
+      money(v) +
+      '</b><span class="muted share">' +
+      (v < 0 ? "credit" : pct(share)) +
+      "</span></div>";
+  });
+  $("services").innerHTML =
+    '<div class="donut"><svg viewBox="0 0 120 120" aria-label="Share of positive service totals">' +
+    arcs +
+    "</svg><div><b>" +
+    sorted.length +
+    '</b><span class="muted small">Services</span></div></div><div class="serviceList">' +
+    (rows || "No charges recorded.") +
+    (gross > total + 0.005
+      ? '<p class="small muted">Shares exclude credits.</p>'
+      : "") +
+    "</div>";
+}
+function cpuGraph(m, large = false) {
+  let width = large
+      ? Math.max(250, Math.min(window.innerWidth * 0.87 - 40, 1100))
+      : 160,
+    height = large ? 180 : 34,
+    lines = "",
+    path = "",
+    pen = false;
+  for (let pct of [0, 25, 50, 75, 100])
+    if (large) {
+      let y = height - ((height - 10) * pct) / 100;
+      lines +=
+        '<path d="M35 ' +
+        y +
+        " H" +
+        width +
+        '" stroke="#304259"/><text x="0" y="' +
+        (y + 3) +
+        '">' +
+        pct +
+        "%</text>";
+    }
+  m.values.forEach((v, i) => {
+    if (v === null) {
+      pen = false;
+      return;
+    }
+    path +=
+      (pen ? "L" : "M") +
+      ((large ? 35 : 0) + ((width - (large ? 35 : 0)) * i) / 167) +
+      " " +
+      (height - ((height - (large ? 10 : 3)) * v) / 100).toFixed(2);
+    pen = true;
+  });
+  return (
+    '<svg aria-label="Seven days of hourly CPU" class="' +
+    (large ? "largecpu" : "spark") +
+    '" viewBox="0 0 ' +
+    width +
+    " " +
+    (height + 5) +
+    '" preserveAspectRatio="none">' +
+    lines +
+    '<path d="' +
+    path +
+    '" fill="none" stroke="' +
+    colors[["Normal", "Data gap", "Low CPU", "High CPU"].indexOf(m.status)] +
+    '" stroke-width="1.7" vector-effect="non-scaling-stroke"/></svg>'
+  );
+}
+const tag = (s) =>
+  '<span class="tag ' + s.split(" ")[0].toLowerCase() + '">' + s + "</span>";
+function instanceTable() {
+  if (!machines.length)
+    return '<p class="muted">No instances selected. Supply EC2 IDs during the optional AWS import to see CPU data.</p>';
+  return (
+    '<div class="scroll"><table><thead><tr><th>Instance</th><th>Region</th><th>CPU · 7 days</th><th>Mean CPU</th><th>Hours observed</th><th>Status</th></tr></thead><tbody>' +
+    machines
+      .map(
+        (m, i) =>
+          '<tr><td><button class="link" data-machine="' +
+          i +
+          '">' +
+          esc(m.name) +
+          "</button></td><td>" +
+          esc(data.region) +
+          "</td><td>" +
+          cpuGraph(m) +
+          "</td><td>" +
+          pct(m.average) +
+          "</td><td>" +
+          m.observed +
+          " / 168</td><td>" +
+          tag(m.status) +
+          "</td></tr>",
+      )
+      .join("") +
+    "</tbody></table></div>"
+  );
+}
+function detail() {
+  let m = machines[activeMachine];
+  if (!m) return;
+  $("detail").innerHTML =
+    '<div class="panel"><div class="between"><h2>' +
+    esc(m.name) +
+    "</h2>" +
+    tag(m.status) +
+    "</div><p>" +
+    hints[m.status] +
+    "</p>" +
+    cpuGraph(m, true) +
+    '<div class="between small muted"><span>7 days earlier</span><span>End · ' +
+    esc(data.cpu_end) +
+    "</span></div><p>Latest three hourly means &nbsp; " +
+    m.values.slice(-3).map(pct).join(" &nbsp; / &nbsp; ") +
+    "</p></div>";
+}
+function alerts(spikes) {
+  const issue = (type, title, text, control) =>
+    '<div class="issue">' +
+    tag(type) +
+    "<div><h3>" +
+    title +
+    "</h3><p>" +
+    text +
+    "</p></div>" +
+    control +
+    "</div>";
+  let rows =
+    budget < data.forecast
+      ? issue(
+          "Budget",
+          money(data.forecast - budget) + " above target",
+          "Next 30 days at the current pace. Target " + money(budget) + ".",
+          '<button class="push" data-budget>Edit budget</button>',
+        )
+      : "";
+  for (let d of spikes.slice().reverse()) {
+    let best = Object.entries(d.changes).sort((a, b) => b[1] - a[1])[0];
+    rows += issue(
+      "Spike",
+      date(d.day) + " · " + money(d.total),
+      best && best[1] > 0
+        ? esc(best[0]) +
+            " rose " +
+            money(best[1]) +
+            " above its previous 7-day mean."
+        : "Review the service breakdown.",
+      '<button class="push" data-day="' +
+        days.indexOf(d) +
+        '">Investigate</button>',
+    );
+  }
+  for (let m of watch)
+    rows += issue(
+      m.status,
+      esc(m.name),
+      hints[m.status],
+      '<button class="push" data-machine="' +
+        machines.indexOf(m) +
+        '">View CPU</button>',
+    );
+  $("queue").innerHTML = rows || "<p>No rules triggered.</p>";
+}
+function render() {
+  let mode = view(),
+    items = days.slice(-range),
+    spikes = items.filter((d) => d.spike);
+  let total = sum(items.map((d) => d.total)),
+    delta = data.forecast - budget;
+  $("source").textContent = data.source;
+  $("title").textContent = {
+    overview: "Cloud overview",
+    instances: "EC2 instances",
+    alerts: "Alerts",
+  }[mode];
+  $("count").textContent = watch.length + spikes.length + (delta > 0 ? 1 : 0);
+  $("subtitle").textContent =
+    mode === "instances"
+      ? data.region + " · 7 days ending " + data.cpu_end + " (exclusive)"
+      : date(items[0].day) +
+        " – " +
+        date(items.at(-1).day) +
+        " " +
+        items.at(-1).day.slice(0, 4) +
+        "  ·  UTC  /  USD  ·  All services";
+  $("foot").textContent = "Snapshot · " + data.captured + "   /   CloudGauge";
+  $("rangeLabel").hidden = mode === "instances";
+  $("export").lastChild.textContent =
+    mode === "instances" ? "Export CPU" : "Export CSV";
+  $("estimate").hidden = !days.some((d) => d.estimated) || mode === "instances";
+  $("estimate").textContent =
+    "Some AWS daily costs are estimates and can change, including the forecast and alerts.";
+  for (let name of ["overview", "instances", "alerts"])
+    $(name).hidden = mode !== name;
+  document
+    .querySelectorAll("nav a")
+    .forEach((a) => a.classList.toggle("active", a.hash === "#" + mode));
+  if (mode === "overview") {
+    let diff =
+      delta > 0
+        ? '<span class="orange">' + money(delta) + " over</span>"
+        : '<span class="mint">' + money(-delta) + " left</span>";
+    $("cards").innerHTML =
+      card(
+        0,
+        "Total spend",
+        money(total),
+        "Across " + range + " days · " + services.length + " services",
+      ) +
+      card(
+        1,
+        "Next 30 days",
+        money(data.forecast),
+        diff + '<button data-budget class="link">Edit budget</button>',
+      ) +
+      card(
+        2,
+        "Cost spikes",
+        spikes.length,
+        '<a href="#alerts">Review alerts →</a>',
+      ) +
+      card(
+        3,
+        "EC2 instances",
+        machines.length,
+        watch.length + " to review · Last 7 days",
+      );
+    selected = days.indexOf(spikes.at(-1) || items.at(-1));
+    drawChart();
+    mix(items, total);
+    $("table").innerHTML = instanceTable();
+  } else if (mode === "instances") {
+    $("all").innerHTML = instanceTable();
+    detail();
+  } else alerts(spikes);
+}
+function download() {
+  let cpu = view() === "instances";
+  let rows = cpu
+    ? [["machine", "hour_start_utc", "cpu_percent"]]
+    : [["date_utc", "service", "unblended_usd", "day_estimated", "day_spike"]];
+  if (cpu)
+    for (let m of machines)
+      m.values.forEach((v, i) =>
+        rows.push([
+          m.name,
+          new Date(
+            Date.parse(data.cpu_end) - (168 - i) * 3600000,
+          ).toISOString(),
+          v ?? "",
+        ]),
+      );
+  else
+    for (let d of days.slice(-range))
+      for (let [s, v] of Object.entries(d.costs))
+        rows.push([d.day, s, v, +d.estimated, +d.spike]);
+  const cell = (v) =>
+    '"' +
+    (typeof v === "string" && /^\s*[=+@-]/.test(v) ? "'" : "") +
+    String(v).replaceAll('"', '""') +
+    '"';
+  const url = URL.createObjectURL(
+    new Blob([rows.map((r) => r.map(cell).join(",")).join("\r\n")], {
+      type: "text/csv;charset=utf-8",
+    }),
+  );
+  let a = document.createElement("a");
+  a.href = url;
+  a.download = cpu ? "cpu.csv" : "costs-" + range + "d.csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if ("budget" in b.dataset) setBudget();
+  if ("machine" in b.dataset) {
+    activeMachine = +b.dataset.machine;
+    if (view() !== "instances") location.hash = "instances";
+    else {
+      detail();
+      $("detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+  if ("day" in b.dataset) inspect(+b.dataset.day);
+});
+$("close").onclick = () => $("dialog").close();
+$("help").onclick = $("methods").onclick = methods;
+$("range").onchange = (e) => {
+  range = +e.target.value;
+  render();
+};
+$("export").onclick = download;
+window.addEventListener("resize", () => {
+  if (view() === "instances") detail();
+  else drawChart();
+});
+window.addEventListener("hashchange", () => {
+  render();
+  window.scrollTo(0, 0);
+});
+render();
+</script>
+</body>
+</html>

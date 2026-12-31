@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CloudGauge · Cost & infrastructure</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a href="#overview" class="brand" aria-label="CloudGauge home"><svg viewBox="0 0 42 40" width="39" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.2"><path d="M6 29A16 16 0 1 1 36 25M11 24a10 10 0 0 1 11-12M21 22l9-8"/><circle cx="21" cy="22" r="3.5"/><path d="M12 33h19"/></svg>CloudGauge</a>
+<nav><a href="#overview">Overview</a><a href="#instances">Instances</a><a href="#alerts">Alerts <span id="count"></span></a></nav>
+<div class="push right"><span id="source" class="source"></span><button id="help" aria-label="How CloudGauge works">?</button></div>
+</div></header>
+<main class="wrap">
+<div class="titlebar"><div><h1 id="title">Cloud overview</h1><div id="subtitle" class="muted"></div></div>
+<div class="actions">
+<label id="rangeLabel"><select aria-label="Cost history" id="range"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30" selected>Last 30 days</option><option value="60">Last 60 days</option></select></label>
+<button id="export"><svg width="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export CSV</button>
+</div></div>
+<p id="estimate" hidden></p>
+<section id="overview">
+<div id="cards"></div>
+<div class="grid">
+<article class="panel trend">
+<div class="between"><h2>Daily spend</h2><span class="legend"><i></i>Cost <i class="dashed"></i>7-day median <i class="dot"></i>Spike</span></div>
+<div id="chart"></div>
+<div id="dayinfo"></div>
+</article>
+<article class="panel breakdown">
+<div class="between"><h2>Cost by service</h2><span class="muted small">USD</span></div>
+<div id="services"></div>
+</article></div>
+<div class="panel section"><div class="between"><h2>EC2 instances</h2><a href="#instances">View details &nbsp;→</a></div><div id="table"></div></div>
+</section>
+<section id="instances" hidden><div class="panel section"><div class="between"><h2>CPU utilization</h2><span class="muted small">Hourly averages</span></div><div id="all"></div></div><div id="detail"></div></section>
+<section id="alerts" hidden><div class="panel section"><h2>Review queue</h2><div id="queue"></div></div></section>
+<footer><span id="foot"></span><button class="link" id="methods">Data &amp; methods ↗</button></footer>
+</main>
+<dialog id="dialog"><div class="between"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close">×</button></div><div id="dialogBody"></div></dialog>
+<noscript>Enable JavaScript in your browser to open this local dashboard.</noscript>
+<script id="payload" type="application/json">/* DATA */</script>
+<script>/* LOGIC */</script>
+</body>
+</html>

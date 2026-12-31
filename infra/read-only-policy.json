@@ -1,0 +1,7 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {"Sid":"BillingRead", "Effect":"Allow", "Action":"ce:GetCostAndUsage", "Resource":"*"},
+    {"Sid":"CPURead", "Effect":"Allow", "Action":"cloudwatch:GetMetricStatistics", "Resource":"*", "Condition":{"StringEquals":{"aws:RequestedRegion":"ap-south-1"}}}
+  ]
+}

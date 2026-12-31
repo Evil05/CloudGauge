@@ -1,0 +1,2 @@
+# Only for collect.py. The dashboard itself has no third-party dependencies.
+boto3>=1.35,<2
